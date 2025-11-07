@@ -9,12 +9,12 @@ const createWindow = () => {
       preload: path.join(__dirname, "preload.js"),
     },
   });
-
-  win.loadFile("index.html");
+  win.loadURL("http://localhost:5173");
+  //   win.loadFile("index.html");
 };
 
 app.whenReady().then(() => {
-  ipcMain.handle('ping', () => 'pong');
+  ipcMain.handle("ping", () => "pong");
   createWindow();
 
   app.on("activate", () => {
